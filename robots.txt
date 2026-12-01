@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://progood443-lgtm.github.io/uk-tv-bandwidth-checker/sitemap.xml

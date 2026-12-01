@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UK 50 FPS Streaming Bandwidth &amp; Smart TV Compatibility Checker (2026)</title>
+  <meta name="description" content="Free interactive diagnostic utility for UK Smart TV (Samsung Tizen, LG webOS), Firestick 4K, and residential broadband (Virgin Media, BT, Sky) streaming performance." />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "UK 50 FPS Streaming & ISP Diagnostic Checker",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Web",
+        "description": "Interactive diagnostic tool checking UK Smart TV wired Ethernet caps, 50 FPS PAL bitrate headroom, and Virgin Media / BT / Sky web filter bottlenecks.",
+        "isBasedOn": "https://iptv-uk.org/blog/internet-speed-needed-for-4k-iptv-uk"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why does 4K live sport buffer on a 500 Mbps UK Smart TV wired Ethernet connection?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Most Samsung Tizen and LG webOS Smart TVs use 100BASE-T Ethernet ports capped around 94 Mbps, whereas 5 GHz AC/AX Wi-Fi often achieves 200-350+ Mbps and clears 4K 50 FPS sports bursts."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why does UK football stutter on Amazon Firestick 4K?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "UK broadcasts run at 50 FPS PAL while Firestick defaults to 60 Hz output. Enabling Match Original Frame Rate inside Firestick Display settings eliminates cadence micro-stutter."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root { --bg: #090d16; --surface: #111827; --surface2: #1e293b; --text: #f8fafc; --muted: #94a3b8; --teal: #14b8a6; --amber: #f59e0b; --border: #263244; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.55; padding: 24px 16px 48px; }
+    .wrap { max-width: 880px; margin: 0 auto; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 22px; margin-bottom: 18px; }
+    h1 { font-size: 1.8rem; margin: 6px 0 8px; line-height: 1.2; }
+    h2 { font-size: 1.25rem; color: #5eead4; margin: 0 0 10px; }
+    .tag { display: inline-block; font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: #5eead4; background: rgba(20,184,166,.12); border: 1px solid rgba(20,184,166,.3); padding: 4px 10px; border-radius: 999px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-top: 14px; }
+    label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 6px; font-weight: 600; }
+    select, input { width: 100%; background: var(--surface2); color: var(--text); border: 1px solid #334155; border-radius: 8px; padding: 10px 12px; font-size: 0.95rem; }
+    button { margin-top: 14px; background: var(--teal); color: #042f2e; font-weight: 700; border: none; border-radius: 8px; padding: 11px 18px; cursor: pointer; font-size: 0.95rem; }
+    button:hover { background: #2dd4bf; }
+    .result { margin-top: 16px; background: #0f172a; border-left: 4px solid var(--teal); padding: 16px; border-radius: 8px; }
+    .warn { border-left-color: var(--amber); }
+    a { color: #2dd4bf; font-weight: 600; }
+    ul { margin: 8px 0 0 18px; padding: 0; }
+    li { margin-bottom: 6px; color: #cbd5e1; }
+    .muted { color: var(--muted); font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="card">
+      <span class="tag">Open UK Streaming Diagnostics Utility · 2026</span>
+      <h1>UK 50 FPS Bandwidth &amp; Smart TV Compatibility Checker</h1>
+      <p class="muted">Diagnose why live 50 FPS UK sports or 4K feeds stall on fast fibre — checks 100 Mbps TV Ethernet caps, 50 Hz cadence mismatches, and UK ISP filters (Virgin Web Safe, BT Web Protect, Sky Shield).</p>
+    </header>
+
+    <section class="card" aria-labelledby="tool-heading">
+      <h2 id="tool-heading">1. Run Instant Hardware &amp; ISP Check</h2>
+      <div class="grid">
+        <div>
+          <label for="device">Playback Device</label>
+          <select id="device">
+            <option value="samsung">Samsung Smart TV (Tizen 2016+)</option>
+            <option value="lg">LG Smart TV (webOS 3.0+)</option>
+            <option value="firestick">Amazon Fire TV Stick 4K / Max</option>
+            <option value="appletv">Apple TV 4K / Nvidia Shield</option>
+          </select>
+        </div>
+        <div>
+          <label for="isp">UK Broadband Provider</label>
+          <select id="isp">
+            <option value="virgin">Virgin Media</option>
+            <option value="bt">BT / EE Broadband</option>
+            <option value="sky">Sky / NOW Broadband</option>
+            <option value="alt">Community Fibre / Hyperoptic / Other</option>
+          </select>
+        </div>
+        <div>
+          <label for="conn">Connection Type</label>
+          <select id="conn">
+            <option value="lan">Wired Ethernet into TV</option>
+            <option value="wifi5">5 GHz Wi-Fi (AC / AX)</option>
+            <option value="wifi24">2.4 GHz Wi-Fi</option>
+          </select>
+        </div>
+        <div>
+          <label for="screens">Simultaneous Streams</label>
+          <select id="screens">
+            <option value="1">1 Screen (1080p50 / 4K)</option>
+            <option value="2">2 Screens Concurrent</option>
+            <option value="4">4 Screens Multi-View</option>
+          </select>
+        </div>
+      </div>
+      <button id="runBtn" type="button">Analyze My UK Setup</button>
+      <div id="output" class="result" role="status">
+        Select your UK broadband provider, TV hardware, and network link above, then click <strong>Analyze My UK Setup</strong>.
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>2. Complete Reference Walkthroughs</h2>
+      <ul>
+        <li><strong>Smart TV Models &amp; Activation:</strong> Side-by-side Tizen vs webOS notes at <a href="https://iptv-uk.org/iptv-smart-tv-uk">UK Smart TV Setup Hub</a> (<a href="https://iptv-uk.org/devices/samsung-smart-tv">Samsung Tizen</a> · <a href="https://iptv-uk.org/devices/lg-smart-tv">LG webOS</a>).</li>
+        <li><strong>Firestick Downloader Shortcut <code>29938</code>:</strong> Frame-rate matching &amp; TiviMate setup at <a href="https://iptv-uk.org/best-iptv-firestick">Best IPTV Firestick UK Guide</a>.</li>
+        <li><strong>UK ISP Filter Fixes:</strong> <a href="https://iptv-uk.org/fix/virgin-media">Virgin WebSafe Fix</a> · <a href="https://iptv-uk.org/fix/bt-broadband">BT Web Protect Fix</a> · <a href="https://iptv-uk.org/blog/virgin-media-bt-broadband-iptv-blocking-fix">UK ISP Blocking Overview</a>.</li>
+        <li><strong>Full UK Speed Matrix &amp; Channels:</strong> <a href="https://iptv-uk.org/blog/internet-speed-needed-for-4k-iptv-uk">4K &amp; 50 FPS Broadband Spec</a> · <a href="https://iptv-uk.org/channels">UK Channels Directory</a> · <a href="https://iptv-uk.org/">IPTV UK Home</a>.</li>
+      </ul>
+    </section>
+  </div>
+
+  <script>
+    const deviceNotes = {
+      samsung: {
+        name: "Samsung Smart TV (Tizen)",
+        tip: "Samsung Tizen Ethernet ports cap near 100 Mbps; use IBO Player / SS IPTV and run a cold power cycle.",
+        url: "https://iptv-uk.org/devices/samsung-smart-tv",
+        label: "Samsung Tizen Guide"
+      },
+      lg: {
+        name: "LG Smart TV (webOS)",
+        tip: "Disable aggressive TruMotion De-Judder on 50 Hz UK sports and set player buffer to 3000 ms.",
+        url: "https://iptv-uk.org/devices/lg-smart-tv",
+        label: "LG webOS Guide"
+      },
+      firestick: {
+        name: "Firestick 4K / Max",
+        tip: "Use Downloader code 29938 for TiviMate/Smarters and enable Match Original Frame Rate for 50 FPS football.",
+        url: "https://iptv-uk.org/best-iptv-firestick",
+        label: "Firestick 4K Guide"
+      },
+      appletv: {
+        name: "Apple TV 4K / Nvidia Shield",
+        tip: "Set Match Content Frame Rate ON and allocate a Medium/Large player buffer for UHD sports bursts.",
+        url: "https://iptv-uk.org/iptv-smart-tv-uk",
+        label: "UK Device Setup Hub"
+      }
+    };
+
+    const ispNotes = {
+      virgin: {
+        note: "Disable Virgin Media Web Safe (both Virus Safe & Child Safe), reboot Hub for 60s, and use DNS 1.1.1.1 / 8.8.8.8.",
+        url: "https://iptv-uk.org/fix/virgin-media",
+        label: "Virgin Media WebSafe Fix"
+      },
+      bt: {
+        note: "Turn off BT Web Protect and Hub Smart Setup in My BT to prevent weekend DNS interception.",
+        url: "https://iptv-uk.org/fix/bt-broadband",
+        label: "BT Web Protect Fix"
+      },
+      sky: {
+        note: "Set Sky Broadband Shield to Off / 18 in My Sky and wait ~10 minutes for network propagation.",
+        url: "https://iptv-uk.org/blog/virgin-media-bt-broadband-iptv-blocking-fix",
+        label: "Sky Shield Fix Walkthrough"
+      },
+      alt: {
+        note: "Alt-net fibre typically avoids content filtering; focus on Wi-Fi channel interference and player buffer size.",
+        url: "https://iptv-uk.org/blog/internet-speed-needed-for-4k-iptv-uk",
+        label: "UK Fibre & 4K Bitrate Guide"
+      }
+    };
+
+    document.getElementById("runBtn").addEventListener("click", function () {
+      const dev = document.getElementById("device").value;
+      const isp = document.getElementById("isp").value;
+      const conn = document.getElementById("conn").value;
+      const screens = Number(document.getElementById("screens").value);
+
+      const needMbps = screens === 1 ? "30 Mbps (1080p50) / 60 Mbps (4K HDR)" : screens === 2 ? "65–85 Mbps clean headroom" : "150+ Mbps Wi-Fi 5/6 or Gigabit adapter";
+      let connWarning = "5 GHz Wi-Fi AC/AX provides optimal burst headroom for Smart TVs and streaming sticks.";
+      let warnClass = "result";
+
+      if (conn === "lan" && (dev === "samsung" || dev === "lg")) {
+        connWarning = "Warning: Most Samsung & LG TVs ship 10/100 Mbps Ethernet ports. Switch to 5 GHz Wi-Fi for 2x–3x higher real burst throughput on 4K 50 FPS feeds.";
+        warnClass = "result warn";
+      } else if (conn === "wifi24") {
+        connWarning = "Warning: 2.4 GHz Wi-Fi suffers heavy neighbour interference on UK evenings. Move the device onto 5 GHz Wi-Fi.";
+        warnClass = "result warn";
+      }
+
+      const d = deviceNotes[dev];
+      const i = ispNotes[isp];
+      const out = document.getElementById("output");
+      out.className = warnClass;
+      out.innerHTML =
+        "<strong>Recommended Clean Headroom (" + screens + " screen" + (screens > 1 ? "s" : "") + "):</strong> " + needMbps + "<br/>" +
+        "<strong>Network Link:</strong> " + connWarning + "<br/>" +
+        "<strong>Hardware Setting (" + d.name + "):</strong> " + d.tip + " &rarr; <a href=\"" + d.url + "\">" + d.label + "</a><br/>" +
+        "<strong>ISP Check:</strong> " + i.note + " &rarr; <a href=\"" + i.url + "\">" + i.label + "</a>";
+    });
+  </script>
+</body>
+</html>
